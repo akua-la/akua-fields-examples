@@ -1,0 +1,3 @@
+/.github/workflows/                             @akua-la/security @akua-la/platform
+/.github/security-exceptions.yml                @akua-la/security
+/.github/CODEOWNERS                             @akua-la/security @akua-la/platform

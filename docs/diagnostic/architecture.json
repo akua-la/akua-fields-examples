@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "akua-fields-examples — arquitectura",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "output": "docs/diagnostic/architecture.html",
+    "repository": {"url": "https://github.com/akua-la/akua-fields-examples.git", "provider": "github", "revision": "e7ab27b3a0f868500c8fee4d28ac789ddca964ea"}
+  },
+  "layout": {"mode": "auto"},
+  "components": [
+    {"id": "comprador", "type": "external", "label": "Comprador", "sublabel": "navegador", "sources": [{"path": "README.md", "line": 1, "end_line": 8}]},
+    {"id": "checkout", "type": "frontend", "label": "Checkout de ejemplo", "sublabel": "minimal.html / store.html", "sources": [{"path": "examples/minimal.html", "line": 20, "end_line": 37}, {"path": "examples/store.html", "line": 90, "end_line": 117}]},
+    {"id": "config", "type": "frontend", "label": "config.js", "sublabel": "AKUA_SF_BASE", "sources": [{"path": "config.js", "line": 1, "end_line": 4}]},
+    {"id": "backend", "type": "security", "label": "Backend del comercio", "sublabel": "mintea JWT client_credentials", "sources": [{"path": "README.md", "line": 36, "end_line": 41}, {"path": "examples/minimal.html", "line": 25, "end_line": 27}]},
+    {"id": "fields", "type": "external", "label": "Servicio Akua Fields", "sublabel": "akua-fields.js + iframe", "sources": [{"path": "examples/minimal.html", "line": 22, "end_line": 23}, {"path": "index.html", "line": 46, "end_line": 51}]},
+    {"id": "akua", "type": "cloud", "label": "Akua / Connect Hub", "sublabel": "tokeniza y cobra", "sources": [{"path": "index.html", "line": 46, "end_line": 51}]}
+  ],
+  "connections": [
+    {"id": "c-ch", "from": "comprador", "to": "checkout", "label": "abre ?token=", "variant": "emphasis"},
+    {"id": "ch-cfg", "from": "checkout", "to": "config", "label": "lee URL"},
+    {"id": "be-ch", "from": "backend", "to": "checkout", "label": "JWT", "variant": "security"},
+    {"id": "ch-f", "from": "checkout", "to": "fields", "label": "mount + sf.pay()", "variant": "emphasis"},
+    {"id": "f-akua", "from": "fields", "to": "akua", "label": "PAN fuera de la página", "variant": "security"}
+  ],
+  "cards": [
+    {"dot": "cyan", "title": "Qué es", "items": ["Páginas estáticas de ejemplo para integrar Akua Fields (campos de tarjeta en iframe, SAQ A)", "Sin build ni backend propio; demo en Vercel"]},
+    {"dot": "amber", "title": "Fuera del repo", "items": ["El backend del comercio y el servicio akua-fields son externos: se muestran según README e index.html"]}
+  ]
+}

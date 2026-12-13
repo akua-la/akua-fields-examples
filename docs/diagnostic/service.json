@@ -1,0 +1,18 @@
+{
+  "repo": "akua-fields-examples",
+  "name": "akua-fields-examples",
+  "kind": "docs",
+  "summary": "Páginas HTML estáticas de ejemplo que muestran cómo embeber Akua Fields (campos de tarjeta en iframe) en un checkout y cobrar con sf.pay().",
+  "runtime": "html/js",
+  "exposes": [
+    {"type": "http", "detail": "estático: /, /examples/minimal.html, /examples/store.html (Vercel)", "evidence": "README.md:8"}
+  ],
+  "consumes": [],
+  "publishes": [],
+  "calls": [
+    {"target": "akua-fields (akua-fields-akua-la.vercel.app, SDK akua-fields.js + iframe)", "via": "http", "evidence": "examples/minimal.html:23"}
+  ],
+  "datastores": [],
+  "external": ["vercel"],
+  "notes": "El JWT lo provee el backend del comercio (?token= o window.AKUA_TOKEN); la tokenización y el cobro por Connect Hub ocurren en akua-fields, según index.html, no en este repo."
+}

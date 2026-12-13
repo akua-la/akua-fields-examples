@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "repository": {
+    "revision": null,
+    "baseRevision": "e7ab27b3a0f868500c8fee4d28ac789ddca964ea",
+    "sourceKind": "working-tree",
+    "root": ".",
+    "url": "https://github.com/akua-la/akua-fields-examples.git",
+    "language": "ts",
+    "adapter": "typescript@5.9.3",
+    "adapterRevision": 30,
+    "snapshotId": "717328f3b74e32d4090f876c5425c4b7cd48c61ed7b23e0876d98a84d40be422"
+  },
+  "grouping": {
+    "depth": 2,
+    "packageBoundaries": true,
+    "groups": []
+  },
+  "excluded": {
+    "roles": [
+      "generated",
+      "test"
+    ],
+    "files": 0
+  },
+  "modules": [
+    {
+      "id": "config",
+      "label": "config.js",
+      "path": "",
+      "files": 1,
+      "loc": 4,
+      "fanIn": 0,
+      "fanOut": 0,
+      "instability": null,
+      "entry": [
+        "config.js"
+      ]
+    }
+  ],
+  "fileModules": {
+    "config.js": "config"
+  },
+  "edges": [],
+  "unresolved": {
+    "external": 0,
+    "outside": 0,
+    "unknown": 0,
+    "opaque": 0
+  }
+}
